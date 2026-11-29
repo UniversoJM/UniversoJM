@@ -34,6 +34,7 @@ function salvar(req, res) {
     var nivel = req.body.nivelServer;
     var respostas = req.body.respostasServer;
 
+    // o front já calculou a pontuação, mas aqui confere de novo porque o pedido pode ser forjado
     if (fkUsuario == undefined) {
         res.status(400).send("Seu id de usuário está undefined!");
     } else if (pontuacao == undefined || isNaN(pontuacao) || pontuacao < 0 || pontuacao > 25) {
@@ -69,6 +70,8 @@ function primeiroNome(nome) {
 function dados(req, res) {
     var idUsuario = req.params.idUsuario;
 
+    // as 4 consultas rodam juntas e o then só roda quando todas terminam
+    // respostas[0] a [3] vêm na mesma ordem daqui
     Promise.all([
         resultadoModel.contarParticipantes(),
         resultadoModel.contarPorNivel(),
@@ -78,7 +81,8 @@ function dados(req, res) {
         .then(function (respostas) {
 
             // ranking: top 5
-            // também roda um for pra achar o id o usuario logado e quando acha, a posição dele é o i + 1
+            // também roda um for pra achar o id do usuário logado e quando acha, a posição dele é o i + 1
+            // (a lista já vem ordenada do banco, o índice começa no 0)
             var lista = respostas[3];
             var ranking = [];
             var eu = null;
@@ -95,11 +99,13 @@ function dados(req, res) {
                 if (i < 5) {
                     ranking.push(item);
                 }
+                // guarda a linha de quem está logado, mesmo se estiver fora do top 5
                 if (item.voce) {
                     eu = item;
                 }
             }
 
+            // null se o usuário ainda não fez o quiz
             var primeira = null;
             if (respostas[2].length > 0) {
                 primeira = respostas[2][0];

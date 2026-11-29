@@ -16,6 +16,7 @@ function autenticar(req, res) {
                     console.log(`\nResultados encontrados: ${resultadoAutenticar.length}`);
                     console.log(`Resultados: ${JSON.stringify(resultadoAutenticar)}`); // transforma JSON em String
 
+                    // 1 linha = email e senha batem, 0 = login errado (403)
                     if (resultadoAutenticar.length == 1) {
                         console.log(resultadoAutenticar);
 
@@ -69,6 +70,7 @@ function cadastrar(req, res) {
                         erro.sqlMessage
                     );
                     
+                    // email repetido: o banco recusa por causa do UNIQUE e a gente responde 409
                     if (erro.code == "ER_DUP_ENTRY") {
                         res.status(409).json("Este e-mail já está cadastrado.");
                     } else {

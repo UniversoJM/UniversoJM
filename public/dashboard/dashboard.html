@@ -138,7 +138,7 @@
       b_usuario.innerHTML = sessionStorage.NOME_USUARIO;
       carregarDados();
 
-      // tempo real: busca os números de novo a cada 5 segundos
+      // tempo real: busca os números de novo a cada 5 segundos (só se a aba estiver visível)
       setInterval(function () {
         if (document.hidden == false) {
           carregarDados();
@@ -213,9 +213,10 @@
     }
 
     function mostrarIndicadores(dados) {
+      // participantes: vem do contarParticipantes (COUNT DISTINCT, cada pessoa conta uma vez)
       kpi_participantes.innerHTML = dados.participantes;
 
-      // nível mais comum
+      // nível mais comum: usa a lista do contarPorNivel, o maior é achado aqui no for
       if (dados.participantes == 0) {
         kpi_nivel.innerHTML = "-";
         kpi_nivel_pct.innerHTML = "ainda não há resultados";
@@ -235,7 +236,7 @@
         kpi_nivel_pct.innerHTML = `${Math.round(maiorQtd / dados.participantes * 100)}% dos participantes`;
       }
 
-      // primeira pontuação de quem está logado
+      // sua pontuação: vem do buscarPrimeiraDoUsuario (primeira tentativa de quem está logado)
       if (dados.primeira == null) {
         kpi_minha.innerHTML = "-";
         kpi_minha_nivel.innerHTML = "faça o quiz para aparecer aqui";
@@ -244,7 +245,7 @@
         kpi_minha_nivel.innerHTML = `de 25 · ${dados.primeira.nivel}`;
       }
 
-      // posição de quem está logado no ranking
+      // sua posição: o controller acha o usuário no ranking (buscarRanking) e calcula com i + 1
       if (dados.eu == null) {
         kpi_posicao.innerHTML = "-";
         kpi_posicao_nota.innerHTML = "faça o quiz para aparecer aqui";

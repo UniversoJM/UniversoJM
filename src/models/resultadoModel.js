@@ -31,7 +31,7 @@ function contarPorNivel() {
     return database.executar(instrucaoSql);
 }
 
-//ranking, também serve para a KPI "Sua pontuação!"
+// ranking, também serve para o KPI "Sua posição"
 // a primeira tentativa de cada participante, da maior pontuação para a menor (ranking dos fãs)
 // em caso de empate, fica na frente quem fez a pontuação primeiro (menor id)
 function buscarRanking() {

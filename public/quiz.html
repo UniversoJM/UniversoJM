@@ -220,6 +220,7 @@
 
     let letras = ["A", "B", "C", "D"];
     let atual = 0;
+    // pontuacao é a soma total, respostas guarda os pontos de cada pergunta (o servidor confere os dois)
     let pontuacao = 0;
     let escolhida = -1;
     let respostas = [];
@@ -265,6 +266,7 @@
       if (escolhida == -1) {
         div_msg.innerHTML = "Escolha uma resposta para continuar.";
       } else {
+        // soma os pontos da opção escolhida e guarda também na lista
         pontuacao += perguntas[atual].opcoes[escolhida].pontos;
         respostas.push(perguntas[atual].opcoes[escolhida].pontos);
         atual++;
@@ -279,6 +281,7 @@
     }
 
     function mostrarResultado() {
+      // vai da última faixa pra primeira, no fim fica a menor faixa em que a pontuação cabe
       let faixa = faixas[faixas.length - 1];
       for (let i = faixas.length - 1; i >= 0; i--) {
         if (pontuacao <= faixas[i].max) {
@@ -305,6 +308,7 @@
         return;
       }
 
+      // manda pro servidor o id, a pontuação, o nível e as respostas separadas por vírgula
       fetch("/resultados/salvar", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -314,6 +318,7 @@
           if (resposta.ok) {
             p_salvo.innerHTML = 'Pontuação salva! Veja na <a href="dashboard/dashboard.html">dashboard</a>.';
           } else if (resposta.status == 404) {
+            // 404 = o usuário não existe mais no banco
             p_salvo.innerHTML = 'Sua sessão está desatualizada. Clique em Sair, entre de novo e refaça o quiz.';
           } else {
             p_salvo.innerHTML = "Não foi possível salvar sua pontuação.";
