@@ -78,6 +78,7 @@ function dados(req, res) {
         .then(function (respostas) {
 
             // ranking: top 5
+            // também roda um for pra achar o id o usuario logado e quando acha, a posição dele é o i + 1
             var lista = respostas[3];
             var ranking = [];
             var eu = null;
