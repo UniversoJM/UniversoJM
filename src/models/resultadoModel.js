@@ -10,7 +10,7 @@ function salvar(fkUsuario, pontuacao, nivel, respostas) {
     return database.executar(instrucaoSql, [fkUsuario, pontuacao, nivel, respostas]);
 }
 
-// quantas pessoas terminaram o quiz
+// quantas pessoas fizeram o quiz (KPI "Participantes")
 function contarParticipantes() {
     var instrucaoSql = `
         SELECT COUNT(DISTINCT fk_usuario) AS participantes FROM resultado_quiz;
@@ -19,7 +19,9 @@ function contarParticipantes() {
     return database.executar(instrucaoSql);
 }
 
-// quantas pessoas em cada nível, contando só a primeira tentativa de cada uma (rosca "Quem são os participantes")
+// quantas pessoas em cada nível, contando só a primeira tentativa de cada uma
+// (rosca "Quem são os participantes")
+// (KPI "Nivel mais comum")
 function contarPorNivel() {
     var instrucaoSql = `
         SELECT nivel, COUNT(*) AS qtd
@@ -29,6 +31,18 @@ function contarPorNivel() {
     `;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
+}
+
+// a primeira tentativa de um usuário (o KPI "Sua pontuação")
+function buscarPrimeiraDoUsuario(idUsuario) {
+    var instrucaoSql = `
+        SELECT pontuacao, nivel FROM resultado_quiz
+        WHERE fk_usuario = ?
+        ORDER BY id ASC
+        LIMIT 1;
+    `;
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql, [idUsuario]);
 }
 
 // ranking, também serve para o KPI "Sua posição"
@@ -46,17 +60,7 @@ function buscarRanking() {
     return database.executar(instrucaoSql);
 }
 
-// a primeira tentativa de um usuário (o KPI "Sua pontuação")
-function buscarPrimeiraDoUsuario(idUsuario) {
-    var instrucaoSql = `
-        SELECT pontuacao, nivel FROM resultado_quiz
-        WHERE fk_usuario = ?
-        ORDER BY id ASC
-        LIMIT 1;
-    `;
-    console.log("Executando a instrução SQL: \n" + instrucaoSql);
-    return database.executar(instrucaoSql, [idUsuario]);
-}
+
 
 module.exports = {
     salvar,
