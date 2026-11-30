@@ -335,25 +335,13 @@
       fundo_album.classList.add("aberto");
     }
 
+    // card fecha ao clicar no X
     function fecharAlbum() {
       fundo_album.classList.remove("aberto");
     }
 
     btn_fechar_album.onclick = fecharAlbum;
 
-    // clicar fora do card também fecha
-    fundo_album.onclick = function (evento) {
-      if (evento.target == fundo_album) {
-        fecharAlbum();
-      }
-    };
-
-    // tecla Esc também fecha
-    document.onkeydown = function (evento) {
-      if (evento.key == "Escape") {
-        fecharAlbum();
-      }
-    };
   </script>
 </body>
 

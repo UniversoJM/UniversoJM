@@ -34,3 +34,5 @@ DELETE FROM resultado_quiz WHERE id > 0;
 DELETE FROM usuario WHERE id > 0;
 
 ALTER TABLE usuario AUTO_INCREMENT = 1;
+
+ALTER TABLE resultado_quiz AUTO_INCREMENT = 1;
